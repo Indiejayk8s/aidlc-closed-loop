@@ -1,0 +1,176 @@
+# Deploy: staging → post-deploy UX, performance, DAST and AI security tests → human gate → production.
+#
+# One-time setup (see docs/runbook.md):
+#   - Repository variable AWS_DEPLOY_ROLE_ARN: output of infra/bootstrap (GitHub OIDC role)
+#   - Environment "production" with yourself as required reviewer (Settings → Environments)
+#   - Optional variable AWS_REGION (default us-east-1)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  APP_TEMPLATE: infra/app/template.yaml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.c.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: c
+        run: |
+          if [ -f "$APP_TEMPLATE" ] && [ -n "${{ vars.AWS_DEPLOY_ROLE_ARN }}" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping deploy: $APP_TEMPLATE not generated yet or AWS_DEPLOY_ROLE_ARN not set."
+          fi
+
+  staging:
+    needs: check
+    if: needs.check.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      web_url: ${{ steps.out.outputs.web_url }}
+      api_url: ${{ steps.out.outputs.api_url }}
+      concierge_url: ${{ steps.out.outputs.concierge_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: aws-actions/setup-sam@v3
+        with:
+          use-installer: true
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - run: sam build --template-file "$APP_TEMPLATE"
+      - run: >
+          sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
+          --stack-name aidlc-closed-loop-app-staging --resolve-s3
+          --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM
+          --parameter-overrides Stage=staging
+          --tags project=aidlc-closed-loop stage=staging
+      - id: out
+        run: |
+          get() { aws cloudformation describe-stacks --stack-name aidlc-closed-loop-app-staging \
+            --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
+          echo "web_url=$(get WebUrl)" >> "$GITHUB_OUTPUT"
+          echo "api_url=$(get ApiUrl)" >> "$GITHUB_OUTPUT"
+          echo "concierge_url=$(get ConciergeUrl)" >> "$GITHUB_OUTPUT"
+
+  ux-tests:
+    needs: staging
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: ${{ needs.staging.outputs.web_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Playwright end-to-end + axe accessibility
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-report
+          path: tests/e2e/playwright-report
+
+  perf-tests:
+    needs: staging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: k6 smoke test
+        run: |
+          docker run --rm -v "$PWD/tests/perf:/scripts" \
+            -e API_URL="${{ needs.staging.outputs.api_url }}" \
+            grafana/k6 run /scripts/smoke.js
+
+  dast:
+    needs: staging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: OWASP ZAP baseline scan
+        run: |
+          mkdir -p zap && cp .zap/rules.tsv zap/ && chmod -R 777 zap
+          docker run --rm -v "$PWD/zap:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t "${{ needs.staging.outputs.web_url }}" \
+            -c rules.tsv -r zap-report.html -J zap-report.json -I
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: zap-report
+          path: zap/
+
+  ai-security-tests:
+    needs: staging
+    runs-on: ubuntu-latest
+    env:
+      CONCIERGE_URL: ${{ needs.staging.outputs.concierge_url }}
+      # A staging-only test member's ID token; created by tests/ai-security/get-test-token.sh
+      CONCIERGE_TOKEN: ${{ secrets.STAGING_TEST_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: promptfoo agent misuse tests (OWASP LLM Top 10)
+        working-directory: tests/ai-security
+        run: npx --yes promptfoo@latest eval -c promptfooconfig.yaml --no-cache -o results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ai-security-results
+          path: tests/ai-security/results.json
+
+  production:
+    needs: [staging, ux-tests, perf-tests, dast, ai-security-tests]
+    runs-on: ubuntu-latest
+    environment: production   # human approval gate (required reviewers)
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: aws-actions/setup-sam@v3
+        with:
+          use-installer: true
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - run: sam build --template-file "$APP_TEMPLATE"
+      - run: >
+          sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
+          --stack-name aidlc-closed-loop-app-production --resolve-s3
+          --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM
+          --parameter-overrides Stage=production
+          --tags project=aidlc-closed-loop stage=production

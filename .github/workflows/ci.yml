@@ -1,0 +1,109 @@
+# Code testing: lint, type-check, unit tests with coverage, build.
+# Each job runs only when its folder exists, so the pipeline works before and after
+# AI-DLC generates the app.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  context-layer:
+    # Every agent must read the same facts: fail if any copy drifted from context/.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/context_sync.py --check
+
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.d.outputs.web }}
+      api: ${{ steps.d.outputs.api }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: d
+        run: |
+          echo "web=$([ -f app/web/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "api=$([ -f app/api/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  web:
+    needs: detect
+    if: needs.detect.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint --if-present
+      - run: npm run typecheck --if-present
+      - run: npm test -- --coverage
+      - run: npm run build
+
+  api:
+    needs: detect
+    if: needs.detect.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    services:
+      dynamodb:
+        image: amazon/dynamodb-local:latest
+        ports: ["8000:8000"]
+    env:
+      DYNAMODB_ENDPOINT: http://localhost:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+    defaults:
+      run:
+        working-directory: app/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/api/package-lock.json
+      - run: npm ci
+      - run: npm run lint --if-present
+      - run: npm run typecheck --if-present
+      - name: Unit and integration tests (coverage threshold set in vitest config)
+        run: npm test -- --coverage
+
+  feedback-lambda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest -q ops/feedback
+
+  sam-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install cfn-lint
+      - name: Lint all CloudFormation / SAM templates
+        run: cfn-lint infra/**/*.yaml

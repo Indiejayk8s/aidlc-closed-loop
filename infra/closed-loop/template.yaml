@@ -1,0 +1,153 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aidlc-closed-loop feedback stack - turns production signals (CloudWatch alarms with the
+  project prefix, GuardDuty findings) into GitHub issues labeled closed-loop, which the
+  loop-triage workflow and AI-DLC security-patch / bugfix then pick up.
+
+Parameters:
+  GitHubRepo:
+    Type: String
+    Description: owner/name, e.g. your-user/aidlc-closed-loop
+    AllowedPattern: "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+  TokenParameterName:
+    Type: String
+    Default: /aidlc-closed-loop/github-token
+    Description: SecureString parameter holding a fine-grained GitHub token (Issues read/write on this repo only).
+  AlarmPrefix:
+    Type: String
+    Default: aidlc-closed-loop-
+  GuardDutyMinSeverity:
+    Type: Number
+    Default: 4
+    Description: GuardDuty findings at or above this severity open an issue (4 = medium).
+  EnableGuardDuty:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "false"
+    Description: >
+      true creates a GuardDuty detector (30-day free trial on Paid plan accounts, then usage charges).
+      Leave false if GuardDuty is already on, or on a Free plan account.
+
+Conditions:
+  MakeDetector: !Equals [!Ref EnableGuardDuty, "true"]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    Timeout: 20
+    MemorySize: 256
+    Tracing: Active
+
+Resources:
+  FeedbackDLQ:
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_27
+            comment: SSE-SQS (SqsManagedSseEnabled) encryption at rest; a KMS CMK would add cost.
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: aidlc-closed-loop-feedback-dlq
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+
+  FeedbackFunction:
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_117
+            comment: Calls only the public GitHub API and SSM; a VPC would need a NAT gateway (~$32/month), which this project forbids.
+          - id: CKV_AWS_173
+            comment: Environment holds only the repo name and the parameter name, no secrets; the token stays in SSM SecureString.
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: aidlc-closed-loop-feedback
+      Description: Opens or updates a GitHub issue for each production finding.
+      CodeUri: ../../ops/feedback/
+      Handler: handler.lambda_handler
+      ReservedConcurrentExecutions: 2
+      DeadLetterQueue:
+        Type: SQS
+        TargetArn: !GetAtt FeedbackDLQ.Arn
+      Environment:
+        Variables:
+          GITHUB_REPO: !Ref GitHubRepo
+          TOKEN_PARAMETER: !Ref TokenParameterName
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ssm:GetParameter
+              Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${TokenParameterName}
+      Events:
+        AlarmToIssue:
+          Type: EventBridgeRule
+          Properties:
+            RetryPolicy:
+              MaximumRetryAttempts: 4
+              MaximumEventAgeInSeconds: 3600
+            Pattern:
+              source: [aws.cloudwatch]
+              detail-type: [CloudWatch Alarm State Change]
+              detail:
+                alarmName: [{ prefix: !Ref AlarmPrefix }]
+                state:
+                  value: [ALARM]
+        GuardDutyToIssue:
+          Type: EventBridgeRule
+          Properties:
+            RetryPolicy:
+              MaximumRetryAttempts: 4
+              MaximumEventAgeInSeconds: 3600
+            Pattern:
+              source: [aws.guardduty]
+              detail-type: [GuardDuty Finding]
+              detail:
+                severity: [{ numeric: [">=", !Ref GuardDutyMinSeverity] }]
+
+  FeedbackErrorsAlarm:
+    # Watches the watcher. Named without the project prefix so a failure here can't loop.
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: closed-loop-feedback-errors
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{ Name: FunctionName, Value: !Ref FeedbackFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  LoopTestAlarm:
+    # Never breaches on its own; flip it with the TestCommand output to prove the loop end to end.
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${AlarmPrefix}loop-test
+      AlarmDescription: Manual smoke test for the closed loop (set-alarm-state ALARM).
+      Namespace: aidlc-closed-loop
+      MetricName: LoopTest
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  Detector:
+    Type: AWS::GuardDuty::Detector
+    Condition: MakeDetector
+    Properties:
+      Enable: true
+      FindingPublishingFrequency: FIFTEEN_MINUTES
+
+Outputs:
+  FeedbackFunctionName:
+    Value: !Ref FeedbackFunction
+  TestCommand:
+    Description: Fire a test alarm event to see an issue appear.
+    Value: !Sub >-
+      aws cloudwatch set-alarm-state --alarm-name ${AlarmPrefix}loop-test
+      --state-value ALARM --state-reason "closed-loop smoke test"
