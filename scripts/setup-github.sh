@@ -62,3 +62,5 @@ gh api -X PUT "repos/$REPO/branches/main/protection" --silent --input - <<'JSON'
 JSON
 
 echo "Done. Check Settings > Branches, Environments and Code security in GitHub."
+echo "If the dependency-review check fails with 'Forbidden', turn on Dependency graph under"
+echo "Settings > Code security (it is free for public repos), then re-run the check."
