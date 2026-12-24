@@ -28,7 +28,9 @@ jobs:
     outputs:
       ready: ${{ steps.c.outputs.ready }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - id: c
         run: |
           if [ -f "$APP_TEMPLATE" ] && [ -n "${{ vars.AWS_DEPLOY_ROLE_ARN }}" ]; then
@@ -52,14 +54,16 @@ jobs:
       api_url: ${{ steps.out.outputs.api_url }}
       concierge_url: ${{ steps.out.outputs.concierge_url }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: aws-actions/setup-sam@v3
+      - uses: aws-actions/setup-sam@341eee193f458fa5aae5d52c94b0c5cf3a1c5a52 # v3
         with:
           use-installer: true
-      - uses: aws-actions/configure-aws-credentials@v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
@@ -68,17 +72,17 @@ jobs:
       - name: Package the build
         run: tar -czf app-build.tar.gz -C .aws-sam build
       - name: Software bill of materials (SPDX)
-        uses: anchore/sbom-action@v0
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
         with:
           path: .
           format: spdx-json
           output-file: sbom.spdx.json
           upload-artifact: false
       - name: Signed build provenance (SLSA, verifiable with gh attestation verify)
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: app-build.tar.gz
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-build
           path: |
@@ -96,9 +100,11 @@ jobs:
         run: |
           get() { aws cloudformation describe-stacks --stack-name aidlc-closed-loop-app-staging \
             --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
-          echo "web_url=$(get WebUrl)" >> "$GITHUB_OUTPUT"
-          echo "api_url=$(get ApiUrl)" >> "$GITHUB_OUTPUT"
-          echo "concierge_url=$(get ConciergeUrl)" >> "$GITHUB_OUTPUT"
+          {
+            echo "web_url=$(get WebUrl)"
+            echo "api_url=$(get ApiUrl)"
+            echo "concierge_url=$(get ConciergeUrl)"
+          } >> "$GITHUB_OUTPUT"
 
   ux-tests:
     needs: staging
@@ -106,8 +112,10 @@ jobs:
     env:
       BASE_URL: ${{ needs.staging.outputs.web_url }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Playwright end-to-end + axe accessibility
@@ -116,7 +124,7 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           npx playwright test
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: playwright-report
@@ -126,25 +134,33 @@ jobs:
     needs: staging
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: k6 smoke test
+        env:
+          API_URL: ${{ needs.staging.outputs.api_url }}
         run: |
           docker run --rm -v "$PWD/tests/perf:/scripts" \
-            -e API_URL="${{ needs.staging.outputs.api_url }}" \
+            -e API_URL="$API_URL" \
             grafana/k6 run /scripts/smoke.js
 
   dast:
     needs: staging
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: OWASP ZAP baseline scan
+        env:
+          WEB_URL: ${{ needs.staging.outputs.web_url }}
         run: |
           mkdir -p zap && cp .zap/rules.tsv zap/ && chmod -R 777 zap
           docker run --rm -v "$PWD/zap:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t "${{ needs.staging.outputs.web_url }}" \
+            zap-baseline.py -t "$WEB_URL" \
             -c rules.tsv -r zap-report.html -J zap-report.json -I
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: zap-report
@@ -158,14 +174,16 @@ jobs:
       # A staging-only test member's ID token; created by tests/ai-security/get-test-token.sh
       CONCIERGE_TOKEN: ${{ secrets.STAGING_TEST_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: promptfoo agent misuse tests (OWASP LLM Top 10)
         working-directory: tests/ai-security
         run: npx --yes promptfoo@latest eval -c promptfooconfig.yaml --no-cache -o results.json
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: ai-security-results
@@ -180,8 +198,10 @@ jobs:
       id-token: write
       attestations: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: app-build
       - name: Verify the build is the one staging tested (signed provenance from this repo)
@@ -191,10 +211,10 @@ jobs:
           gh attestation verify app-build.tar.gz --repo "$GITHUB_REPOSITORY" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/deploy.yml"
           mkdir -p .aws-sam && tar -xzf app-build.tar.gz -C .aws-sam
-      - uses: aws-actions/setup-sam@v3
+      - uses: aws-actions/setup-sam@341eee193f458fa5aae5d52c94b0c5cf3a1c5a52 # v3
         with:
           use-installer: true
-      - uses: aws-actions/configure-aws-credentials@v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}

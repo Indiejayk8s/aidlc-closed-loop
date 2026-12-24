@@ -27,8 +27,10 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install pytest
@@ -77,9 +79,10 @@ jobs:
     steps:
       - id: has
         run: echo "token=${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.has.outputs.token == 'true'
         with:
+          persist-credentials: false
           fetch-depth: 0
       - id: changed
         if: steps.has.outputs.token == 'true'
@@ -89,7 +92,7 @@ jobs:
           specs=$(git diff --name-only "$BASE"...HEAD -- 'specs/*/BRD.md' 'specs/*/PRD.md' \
                   | cut -d/ -f2 | sort -u | grep -v '^_' | tr '\n' ' ')
           echo "specs=$specs" >> "$GITHUB_OUTPUT"
-      - uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         if: steps.has.outputs.token == 'true' && steps.changed.outputs.specs != ''
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

@@ -20,7 +20,7 @@ ones that are settings rather than workflows.
 | Static analysis | CodeQL `security-extended` (JS/TS, Python, Actions) | New alerts (via branch protection) |
 | Dependencies | Dependency review + Dependabot | High or critical vulnerabilities |
 | Secrets | GitHub push protection (blocks the push), gitleaks, secret scanning, local check in `scripts/gate_pr.sh` | Any detected secret |
-| Workflow security | zizmor | Findings in the Security tab (template injection, excessive permissions) |
+| Workflow security | zizmor; every action pinned to a commit SHA, images to a digest (L-002) | Findings in the Security tab (template injection, unpinned actions, credential persistence) |
 | Infrastructure as code | Checkov + cfn-lint | Failed checks (exceptions need a written reason in the template) |
 | AI review | Claude Code review (optional) | Human judgment |
 
