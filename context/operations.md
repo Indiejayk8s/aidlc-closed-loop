@@ -4,7 +4,7 @@
 | Env | Stack | Deployed by | Gate |
 |---|---|---|---|
 | staging | `aidlc-closed-loop-app-staging` | `deploy.yml` on push to `main` | CI + Security green |
-| production | `aidlc-closed-loop-app-production` | `deploy.yml` after staging tests | Required reviewer on the `production` environment |
+| production | `aidlc-closed-loop-app-production` | `deploy.yml` after staging tests, using the staging build after `gh attestation verify` | Required reviewer on the `production` environment |
 
 Supporting stacks (deployed from the operator's machine): `aidlc-closed-loop-bootstrap`
 (OIDC role, CloudTrail, budget) and `aidlc-closed-loop-feedback` (closed loop).

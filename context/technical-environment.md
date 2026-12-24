@@ -109,12 +109,19 @@ CI authenticates to AWS through GitHub OIDC only.
 
 - **Unit**: Vitest for web and API, coverage at least 80% lines for `app/api`.
 - **Integration**: API handlers against DynamoDB Local in CI.
-- **End-to-end and UX**: Playwright journeys from the vision, with axe accessibility checks
+- **End-to-end and UX**: Playwright tests for every journey `J-n` in the spec, with axe accessibility checks
   (no serious or critical violations), run against staging.
 - **Performance**: k6 smoke against staging (p95 under 800 ms for non-agent routes).
 - **Security**: CodeQL, dependency review, gitleaks, Checkov on `infra/`, OWASP ZAP baseline
   against staging, promptfoo agent tests against staging.
+- **Specs**: `scripts/spec_check.py` on every pull request (Spec intake workflow): every
+  requirement traces to a business objective, has Given/When/Then criteria, every NFR has a
+  numeric target, every agent tool declares `read-only` or `requires confirmation`.
 
 ### Pipeline gates
-A pull request merges only when CI and security workflows pass. Production deploys only
-after staging tests pass and a human approves the `production` environment.
+The pipeline starts from a spec (`specs/<name>/BRD.md` + `PRD.md`, D-005). A person approves
+every AI-DLC gate in Claude Code; each approval becomes a `gate:` pull request. A pull request
+merges only when the CI, Security and Spec intake checks pass (branch protection, D-007).
+Staging builds and signs the artifact; production deploys that same artifact after verifying
+its provenance, and only after staging tests pass and a human approves the `production`
+environment (D-008).

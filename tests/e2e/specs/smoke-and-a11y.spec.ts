@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // Baseline checks that hold for any version of the app. AI-DLC adds one spec per
-// user journey from docs/intent/vision.md (see aidlc/spaces/default/memory/project.md).
+// user journey J-n in specs/<name>/PRD.md (see aidlc/spaces/default/memory/project.md).
 
 test("home page loads and lists events", async ({ page }) => {
   await page.goto("/");
