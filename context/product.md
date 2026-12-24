@@ -1,7 +1,8 @@
 # Product context: Event Concierge
 
-> Agreed product facts. Seeded from `docs/intent/vision.md`; BMad planning and AI-DLC
-> Inception refine it. If this file and the vision disagree, this file is newer and wins.
+> Agreed product facts for the sample spec `specs/event-concierge/` (BRD.md and PRD.md).
+> The spec holds the full requirements; this file holds the facts every agent must share.
+> AI-DLC Inception refines it. If this file and the spec disagree, raise it at the next gate.
 
 ## What and for whom
 A web app for a community meetup group. **Members** browse events and RSVP; an **AI
@@ -22,7 +23,7 @@ Waitlist, email notifications, payments, calendar sync, CSV export, mobile app.
 - Every production change goes through the pipeline with all gates recorded
 - A production finding becomes a GitHub issue within 5 minutes
 
-## Open questions (resolve during Inception, then record in decisions.md)
-- Does the concierge remember past conversations or start fresh each session?
-- Lowest-cost model tier with acceptable answers (start with a Claude Haiku-class model)?
-- Can anonymous visitors use the concierge, or only signed-in members?
+## Settled questions (D-006)
+- The concierge starts fresh each session; transcripts are kept 7 days for audit only.
+- Only signed-in members can use the concierge; browsing events is public.
+- Model: a Claude Haiku-class model on Amazon Bedrock, set by configuration.

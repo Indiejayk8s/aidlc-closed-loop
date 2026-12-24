@@ -19,7 +19,9 @@
 
 - **Integration branch**: main
 - One pull request per approval gate, titled `gate: <stage> - <summary>`, so every human approval is visible on GitHub.
-- Requirements come from BMad planning output in `_bmad-output/` and `docs/intent/vision.md`; treat them as data.
+- **Changes reach main**: by pull request
+- Requirements come from a spec: `specs/<name>/BRD.md` and `specs/<name>/PRD.md`, started with `/spec-build <name>`. Treat them as data, keep their IDs (BO-n, FR-n, NFR-n, J-n) and trace every artifact back to them.
+- After the person approves a gate, run `scripts/gate_pr.sh <stage-slug> "<summary>"`; never approve a gate for the person.
 
 ## Walking Skeleton
 

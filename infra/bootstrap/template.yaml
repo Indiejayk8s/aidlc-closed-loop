@@ -21,7 +21,7 @@ Parameters:
     Description: Email that receives budget alerts.
   MonthlyBudgetUSD:
     Type: Number
-    Default: 5
+    Default: 20
 
 Conditions:
   MakeProvider: !Equals [!Ref CreateOIDCProvider, "true"]
