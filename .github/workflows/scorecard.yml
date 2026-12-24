@@ -1,0 +1,38 @@
+# OpenSSF Scorecard: scores the repository's supply-chain practices (branch protection,
+# pinned dependencies, token permissions, signed releases, ...). Free for public repos.
+# Results go to the Security tab and the public Scorecard API (badge in README).
+# The action requires this job to use only approved actions and no job-level env.
+name: Scorecard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 7 * * 1"
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@v2.4.4
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scorecard-results
+          path: results.sarif
+          retention-days: 7
+      - uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: results.sarif

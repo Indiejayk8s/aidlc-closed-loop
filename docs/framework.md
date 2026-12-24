@@ -7,9 +7,9 @@ Each method does what it is strongest at; the context layer keeps their agents c
 
 | Lifecycle step | Method | Agents / commands | Output |
 |---|---|---|---|
-| Clarify | BMad | `/bmad-agent-analyst` (Mary), `/bmad-forge-idea`, `/bmad-brainstorming` | Brief, decision to build |
-| Plan | BMad | `/bmad-agent-pm` (John), `/bmad-agent-ux-designer` (Sally), `/bmad-agent-architect` (Winston), `/bmad-agent-po` (Sofia) | PRD, UX spec, architecture, initiative, epics, stories in `_bmad-output/` |
-| Inception | AI-DLC | `/aidlc mvp Read <prd> ...` → Intent Capture, Requirements Analysis, User Stories, Units Generation, Delivery Planning | Requirements, ADRs, units, plan; each gate = a PR |
+| Specify | People, helped by BMad | Write `specs/<name>/BRD.md` + `PRD.md`; challenge them with `/bmad-agent-analyst` (Mary) or `/bmad-agent-pm` (John) | A spec PR |
+| Readiness | GitHub Actions | `spec-intake` → `scripts/spec_check.py` (+ optional Claude review) | Pass/fail report on the PR |
+| Inception | AI-DLC | `/spec-build <name>` → Intent Capture, Requirements Analysis, User Stories, Units Generation, Delivery Planning | Requirements, ADRs, units, plan; each approved gate = a PR |
 | Construction | AI-DLC | Functional/NFR/Infrastructure Design, Code Generation, Build and Test (per unit) | Code, tests, `infra/app/template.yaml` |
 | Test + deploy | GitHub Actions | `ci`, `security`, `deploy` | Green checks, staging, human gate, production |
 | Operation | AI-DLC | `/aidlc feature` or `/aidlc --phase operation` (observability, performance validation) | Alarms, dashboards, load-test results |
@@ -17,19 +17,20 @@ Each method does what it is strongest at; the context layer keeps their agents c
 | Learn and adjust | BMad | `/bmad-retrospective`, `/bmad-agent-po` (change mid-flight), `/bmad-project-context` | Verdict, rules, updated context |
 
 Why this split: BMad's planning agents are opinionated about product thinking and story
-sizing; AI-DLC brings the full 30-stage lifecycle with verification gates, an audit trail,
-and Operation-phase stages for AWS. AI-DLC reads an existing document as its starting point,
-so BMad's PRD feeds it directly.
+sizing, so they help people write and challenge the spec; AI-DLC brings the full 30-stage
+lifecycle with verification gates, an audit trail, and Operation-phase stages for AWS, and
+reads the spec as its starting point. The spec is the contract between the two: people own
+it, a deterministic check guards it, and AI-DLC traces every artifact back to its IDs.
 
 ## Hand-offs
 
-1. **Vision → BMad.** `docs/intent/vision.md` is the input. BMad agents also load
-   `context/*.md` as standing facts.
-2. **BMad → AI-DLC.** Start AI-DLC from the PRD:
-   `/aidlc mvp Read _bmad-output/<initiative>/prd.md and docs/intent/vision.md and build what they describe`.
-   Use `feature` instead of `mvp` to include the Operation phase.
-3. **AI-DLC → GitHub.** At each gate, commit the stage's artifacts on a branch and open a PR
-   titled `gate: <stage> - <summary>`; merge when you approve.
+1. **People → spec.** A BRD and PRD from `specs/_templates/` arrive by pull request; the
+   Spec intake check must pass. BMad agents can help write them and load `context/*.md`.
+2. **Spec → AI-DLC.** `/spec-build <name>` re-checks the spec, loads the context layer and
+   starts AI-DLC from it (scope `mvp`, or `feature` to include the Operation phase).
+3. **AI-DLC → GitHub.** A person approves each gate in Claude Code; `scripts/gate_pr.sh`
+   opens `gate: <stage> - <summary>`, which auto-merges once the required checks pass.
+   AI-DLC refuses automated approvals by design, so its audit proves who approved.
 4. **Production → AI-DLC.** Findings open `closed-loop` issues; fix with
    `/aidlc security-patch Fix #N: ...` or `/aidlc bugfix Fix #N: ...`.
 5. **Everything → context.** Any changed decision, term, standard, operation or lesson

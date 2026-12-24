@@ -4,11 +4,11 @@
 #   2. Prints the role ARN to set as the GitHub variable AWS_DEPLOY_ROLE_ARN
 # Usage: scripts/bootstrap-aws.sh <github-username> <budget-email> [monthly-usd]
 set -euo pipefail
-OWNER="${1:?github username}"; EMAIL="${2:?budget email}"; BUDGET="${3:-5}"
+OWNER="${1:?github username}"; EMAIL="${2:?budget email}"; BUDGET="${3:-20}"
 REGION="${AWS_REGION:-us-east-1}"
 CREATE_OIDC=true
-if aws iam list-open-id-connect-providers --query 'OpenIDConnectProviderList[].Arn' --output text \
-   | grep -q token.actions.githubusercontent.com; then
+if grep -q token.actions.githubusercontent.com <<<"$(aws iam list-open-id-connect-providers \
+     --query 'OpenIDConnectProviderList[].Arn' --output text)"; then
   CREATE_OIDC=false
   echo "GitHub OIDC provider already exists in this account; reusing it."
 fi

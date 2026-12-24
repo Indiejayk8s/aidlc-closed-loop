@@ -3,27 +3,29 @@
 An end-to-end **AI-Driven Development Lifecycle** pipeline with a closed loop, built on
 Claude Code:
 
-**requirements → build → UX, code and security testing → deploy to AWS with runtime
-security → production findings become issues → fixed through the lifecycle again**
+**push a BRD and a PRD → spec check → AI-DLC builds it (you approve each gate) → UX, code
+and security testing → deploy to AWS with runtime security → production findings become
+issues → fixed through the lifecycle again**
 
 …with one rule that makes it work: **every agent shares the same context layer.**
 
 ```mermaid
 flowchart TD
     C[("context/<br/>shared context layer")]
-    V[docs/intent/vision.md] --> P
-    P["Plan - BMad Method<br/>analyst · PM · UX · architect · PO"] --> I
-    I["Inception - AI-DLC<br/>requirements · ADRs · units · gates as PRs"] --> B
+    M["BMad (optional)<br/>write or challenge the spec"] -.-> V
+    V["specs/name/BRD.md + PRD.md<br/>pull request"] --> K["Spec intake<br/>readiness check · optional AI review"]
+    K --> I["Inception - AI-DLC<br/>requirements · stories · ADRs · units<br/>you approve each gate → gate PR"]
+    I --> B
     B["Construction - AI-DLC<br/>code + tests per unit"] --> T
     T["Test - GitHub Actions<br/>unit · CodeQL · gitleaks · Checkov · deps"] --> S
-    S["Staging on AWS<br/>Playwright + axe · k6 · OWASP ZAP · promptfoo"] --> G{Human gate}
-    G --> R["Production<br/>WAF · throttling · CloudTrail · GuardDuty · alarms"]
+    S["Staging on AWS<br/>signed build + SBOM<br/>Playwright + axe · k6 · OWASP ZAP · promptfoo"] --> G{Human gate}
+    G --> R["Production (same verified build)<br/>WAF · throttling · CloudTrail · GuardDuty · alarms"]
     R -- "alarm / finding" --> F["Feedback Lambda<br/>GitHub issue: closed-loop"]
     F --> X["Triage + fix<br/>/aidlc security-patch · /aidlc bugfix"]
     X --> T
     X -- "lesson" --> C
     L["Retrospective - BMad"] -- "rules" --> C
-    C -.-> P & I & B & X & L
+    C -.-> M & K & I & B & X & L
 ```
 
 ## Why a shared context layer
@@ -49,26 +51,45 @@ improves every agent, not just the code. Details: [`context/README.md`](context/
 | Path | Purpose |
 |---|---|
 | `context/` | **Shared context layer** (product, technical environment, decisions, glossary, operations, lessons) |
-| `docs/intent/vision.md` | The app to build: *Event Concierge*, events + RSVPs + an AI concierge agent |
+| `specs/` | **Pipeline input.** `_templates/` (BRD, PRD) and the sample spec `event-concierge/` |
 | `.claude/` | AI-DLC 2.12 (14 agents, 30-stage lifecycle) and BMad Method 7.3 skills for Claude Code |
 | `aidlc/` | AI-DLC workspace: rules, knowledge, intents and audit trail |
 | `_bmad/custom/` | BMad team customization (shared context rule) |
-| `.github/workflows/` | `ci`, `security`, `deploy`, `claude-review`, `loop-triage` |
+| `.claude/commands/spec-build.md` | `/spec-build <name>`: checks a spec and starts AI-DLC from it |
+| `.github/workflows/` | `spec-intake`, `ci`, `security`, `scorecard`, `deploy`, `claude-review`, `loop-triage` |
 | `infra/bootstrap/` | GitHub OIDC deploy role, CloudTrail, monthly budget alert |
 | `infra/closed-loop/` | EventBridge rules + feedback Lambda that turn findings into GitHub issues |
 | `ops/feedback/` | Feedback Lambda code and unit tests |
 | `tests/` | Playwright + axe (UX), k6 (performance), promptfoo (AI agent security) |
-| `scripts/` | Context sync, AWS bootstrap, closed-loop deploy |
+| `scripts/` | Spec check, gate PRs, GitHub setup, context sync, AWS bootstrap, closed-loop deploy |
 
 The application itself (`app/web`, `app/api`, `infra/app`) is **not** checked in: Claude
-Code builds it through BMad and AI-DLC from the vision, which is the point of the pipeline.
+Code builds it through AI-DLC from the spec, which is the point of the pipeline.
+
+## How a spec becomes software
+
+1. **You** copy `specs/_templates/` to `specs/<name>/`, write the BRD and PRD and open a PR.
+2. **Spec intake** checks it: every requirement traces to a business objective and has
+   Given/When/Then criteria, every NFR has a number, every agent tool declares its side
+   effect. Optional: a Claude readiness review comments on the PR. Merge when it is green.
+3. **You** run `/spec-build <name>` in Claude Code. AI-DLC turns the spec into requirements,
+   stories, architecture and units, then code and tests. **You approve each gate in the
+   chat**; each approval becomes a `gate:` PR that merges itself when the checks pass.
+4. **Merging** deploys to staging, where the UX, performance, DAST and AI-agent tests run.
+   **You approve production**, which deploys the exact signed build staging tested.
+5. **Production findings** open `closed-loop` issues; **you** approve the AI-DLC fix.
+
+AI-DLC never accepts an automated approval, so the audit trail proves a person approved
+each step. Everything between those decisions runs by itself.
 
 ## Testing and security at each step
 
 | Stage | Checks |
 |---|---|
+| Spec PRs | Readiness check (`scripts/spec_check.py`), optional Claude readiness review |
 | Every PR | Context-layer sync, lint, type-check, unit + integration tests with coverage, `cfn-lint` |
-| Every PR (security) | CodeQL (JS/TS, Python, Actions), dependency review, gitleaks, Checkov |
+| Every PR (security) | CodeQL (JS/TS, Python, Actions), dependency review, gitleaks, Checkov, zizmor; GitHub push protection on every push |
+| Supply chain | Signed build provenance + SBOM, production verifies before deploy, OpenSSF Scorecard |
 | Optional AI review | Claude Code reviews each PR using the same context layer |
 | Staging | Playwright journeys + axe accessibility, k6 smoke, OWASP ZAP baseline, promptfoo tests for prompt injection, data leakage and excessive agency |
 | Production (runtime) | AWS WAF managed rules + rate limit, API throttling, least-privilege IAM, CloudTrail, GuardDuty (Paid plan), CloudWatch alarms |
@@ -84,16 +105,17 @@ curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh -o /tmp/aidlc-install.sh
 less /tmp/aidlc-install.sh && sh /tmp/aidlc-install.sh
 
-# 2. AWS (once): OIDC deploy role + budget, then the closed-loop stack
+# 2. GitHub (once): branch protection, environments, free GHAS features
+scripts/setup-github.sh
+
+# 3. AWS (once): OIDC deploy role + budget, then the closed-loop stack
 scripts/bootstrap-aws.sh <github-user> <email>
 scripts/deploy-closed-loop.sh <github-user>
 
-# 3. In Claude Code, in this repo
+# 4. In Claude Code, in this repo
 claude
-/aidlc --doctor
-bmad setup                       # once
-/bmad-agent-pm  ...              # plan from docs/intent/vision.md
-/aidlc mvp Read _bmad-output/<prd>.md and docs/intent/vision.md and build what they describe
+/aidlc --doctor                  # approve the hooks, restart Claude Code
+/spec-build event-concierge      # or your own spec under specs/
 ```
 
 ## Framework and credits

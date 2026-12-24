@@ -45,7 +45,8 @@ jobs:
     environment: staging
     permissions:
       contents: read
-      id-token: write
+      id-token: write       # OIDC to AWS and signing the provenance
+      attestations: write   # store the signed build provenance
     outputs:
       web_url: ${{ steps.out.outputs.web_url }}
       api_url: ${{ steps.out.outputs.api_url }}
@@ -62,7 +63,29 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
+      # Build once. Production deploys this exact artifact after verifying its provenance.
       - run: sam build --template-file "$APP_TEMPLATE"
+      - name: Package the build
+        run: tar -czf app-build.tar.gz -C .aws-sam build
+      - name: Software bill of materials (SPDX)
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: sbom.spdx.json
+          upload-artifact: false
+      - name: Signed build provenance (SLSA, verifiable with gh attestation verify)
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: app-build.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-build
+          path: |
+            app-build.tar.gz
+            sbom.spdx.json
+          if-no-files-found: error
+          retention-days: 90
       - run: >
           sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
           --stack-name aidlc-closed-loop-app-staging --resolve-s3
@@ -155,11 +178,19 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      attestations: read
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/download-artifact@v7
         with:
-          node-version: 22
+          name: app-build
+      - name: Verify the build is the one staging tested (signed provenance from this repo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh attestation verify app-build.tar.gz --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/deploy.yml"
+          mkdir -p .aws-sam && tar -xzf app-build.tar.gz -C .aws-sam
       - uses: aws-actions/setup-sam@v3
         with:
           use-installer: true
@@ -167,7 +198,6 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
-      - run: sam build --template-file "$APP_TEMPLATE"
       - run: >
           sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
           --stack-name aidlc-closed-loop-app-production --resolve-s3

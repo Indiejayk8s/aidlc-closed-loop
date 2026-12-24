@@ -75,3 +75,16 @@ jobs:
         with:
           sarif_file: checkov.sarif
           category: checkov
+
+  workflows:
+    # zizmor: static analysis of the GitHub Actions workflows themselves (template injection,
+    # excessive permissions, credential persistence). Findings go to the Security tab.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: zizmorcore/zizmor-action@v0.6.2

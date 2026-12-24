@@ -3,14 +3,34 @@
 Security is tested before merge, against the running staging app, and at runtime, and
 production findings flow back into the lifecycle.
 
+All of the GitHub controls below are free for a public repository: code scanning,
+secret scanning with push protection, dependency review, Dependabot, private
+vulnerability reporting and artifact attestations. `scripts/setup-github.sh` turns on the
+ones that are settings rather than workflows.
+
+## Before code exists (every spec pull request)
+| Control | Tool | Blocks merge on |
+|---|---|---|
+| Spec readiness | `scripts/spec_check.py` (Spec intake workflow) | Missing sections, untestable or untraceable requirements, agent tools without a declared side effect |
+| Spec review | Claude readiness review (optional) | Human judgment: contradictions, agent risks, privacy gaps |
+
 ## Before merge (every pull request)
 | Control | Tool | Blocks merge on |
 |---|---|---|
 | Static analysis | CodeQL `security-extended` (JS/TS, Python, Actions) | New alerts (via branch protection) |
 | Dependencies | Dependency review + Dependabot | High or critical vulnerabilities |
-| Secrets | gitleaks + GitHub secret scanning | Any detected secret |
+| Secrets | GitHub push protection (blocks the push), gitleaks, secret scanning, local check in `scripts/gate_pr.sh` | Any detected secret |
+| Workflow security | zizmor | Findings in the Security tab (template injection, excessive permissions) |
 | Infrastructure as code | Checkov + cfn-lint | Failed checks (exceptions need a written reason in the template) |
 | AI review | Claude Code review (optional) | Human judgment |
+
+## Supply chain (every deploy and weekly)
+| Control | Tool | What it gives you |
+|---|---|---|
+| Build once, verify, deploy | `actions/attest-build-provenance` + `gh attestation verify` | Production deploys only the build staging tested, signed by this repo's deploy workflow |
+| Software bill of materials | Syft (`anchore/sbom-action`), SPDX | Every dependency in each build, kept 90 days with the build |
+| Repository posture | OpenSSF Scorecard | Score for branch protection, pinning, token permissions; public badge |
+| Branch protection | `scripts/setup-github.sh` | PRs only, required checks, no force-push, admins included |
 
 ## Against staging (after each deploy)
 | Control | Tool | What it covers |
