@@ -50,7 +50,7 @@ Repository layout the build must follow:
 
 ## Cloud Environment
 
-AWS, region `us-east-1` (Bedrock model availability), one account.
+AWS, region `us-east-2`, one account (D-009).
 
 ### Allowed services
 API Gateway (HTTP API), Lambda, DynamoDB (on-demand), S3 + CloudFront (web hosting),

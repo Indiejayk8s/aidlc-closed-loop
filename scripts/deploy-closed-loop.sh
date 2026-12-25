@@ -7,7 +7,7 @@
 # Usage: scripts/deploy-closed-loop.sh <github-username> [enable-guardduty:true|false]
 set -euo pipefail
 OWNER="${1:?github username}"; GUARDDUTY="${2:-false}"
-REGION="${AWS_REGION:-us-east-1}"
+REGION="${AWS_REGION:-us-east-2}"
 sam build --template-file infra/closed-loop/template.yaml
 sam deploy --region "$REGION" --stack-name aidlc-closed-loop-feedback --resolve-s3 \
   --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset \
