@@ -70,10 +70,11 @@ SecureString instead; it is free), anything not on the allowed list without an A
 - **API standards**: JSON REST under `/api/v1`; Zod-validated input; errors as
   `{ "error": { "code", "message" } }`; OpenAPI file at `app/api/openapi.yaml`.
 - **Agent**: `POST /api/v1/concierge` runs a bounded agent loop (max 5 tool turns, 30 s
-  timeout). Tools: `search_events(query, dateFrom, dateTo)` read-only;
-  `manage_rsvp(action, eventId, confirmed)` requires `confirmed=true`, which the agent may
-  set only after the user explicitly confirms in the conversation. Tools run with the
-  caller's identity; the agent never sees other users' data.
+  timeout). Tools: `search_events(query, dateFrom, dateTo, topic)` read-only;
+  `manage_rsvp(action, eventId)` requires confirmation: the model only proposes, the server
+  stores the proposal, and the user's button press or "yes" acts on it once (D-013). The
+  model never sets confirmation itself. Tools run with the caller's identity; the agent
+  never sees other users' data.
 - **Data**: no personal data beyond email and display name. TTL on chat transcripts (7 days).
 - **Frontend**: accessible (WCAG 2.2 AA), responsive, works without the chat panel.
 

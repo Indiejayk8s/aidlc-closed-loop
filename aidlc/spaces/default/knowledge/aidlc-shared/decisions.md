@@ -6,6 +6,7 @@
 > with a link to the full ADR (AI-DLC writes ADRs under `aidlc/spaces/default/intents/`).
 > Format: `- D-NNN (YYYY-MM-DD): decision. Why. [ADR link]`
 
+- D-013 (2026-12-24): One Events component owns events and bookings; the concierge changes bookings only through it, and only by a server-stored proposal that the member's confirmation uses once (the model never sets confirmation). [ADRs](../aidlc/spaces/default/intents/261225-event-concierge/inception/domain-design/decisions.md)
 - D-012 (2026-12-24): The web app is styled with plain CSS and a few components of our own over native HTML controls (no component library), with two layouts split at 768px. [design mapping](../aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/design-system-mapping.md)
 - D-011 (2026-12-24): The operator adds organizers to the Cognito group in AWS (no screen); no event cancellation or deletion in the MVP; event dates use one group time zone set by configuration; new members verify their email before signing in. [requirements](../aidlc/spaces/default/intents/261225-event-concierge/inception/requirements-analysis/requirements.md)
 - D-010 (2026-12-24): A bad production release is undone by the operator redeploying the last good build by hand (no automatic rollback; steps not yet written). Gate PRs use merge commits so stacked gates work; unit work is squash-merged. [team.md](../aidlc/spaces/default/memory/team.md)
