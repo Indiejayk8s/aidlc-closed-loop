@@ -62,7 +62,7 @@
 - Web: React 19 + Vite + TypeScript, hosted on S3 + CloudFront.
 - API: API Gateway HTTP API + Lambda (Node.js 22, TypeScript), DynamoDB single table, Cognito auth.
 - Agent: Amazon Bedrock Converse API with explicit tool use (Claude Haiku-class model), bounded loop.
-- IaC: AWS SAM. CI/CD: GitHub Actions with OIDC. Region us-east-1.
+- IaC: AWS SAM. CI/CD: GitHub Actions with OIDC. Region us-east-2.
 
 ## Decided
 

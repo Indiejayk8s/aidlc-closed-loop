@@ -5,7 +5,7 @@ Everything you run, in order. Commands assume macOS with Homebrew; adjust for Li
 ## 0. Accounts and cost
 - **GitHub**: personal account, public repo `aidlc-closed-loop` (free Actions, CodeQL, secret scanning).
 - **Claude**: Pro or higher for Claude Code (optional: `claude setup-token` for the GitHub Action).
-- **AWS**: one account in `us-east-1`. A Paid plan account with Free Tier credits enables the
+- **AWS**: one account in `us-east-2`. A Paid plan account with Free Tier credits enables the
   30-day GuardDuty trial; Free plan accounts run everything except GuardDuty. The bootstrap
   stack adds a budget alert (default $20/month; AWS WAF alone costs about $9/month).
 

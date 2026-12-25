@@ -5,7 +5,7 @@
 # Usage: scripts/bootstrap-aws.sh <github-username> <budget-email> [monthly-usd]
 set -euo pipefail
 OWNER="${1:?github username}"; EMAIL="${2:?budget email}"; BUDGET="${3:-20}"
-REGION="${AWS_REGION:-us-east-1}"
+REGION="${AWS_REGION:-us-east-2}"
 CREATE_OIDC=true
 if grep -q token.actions.githubusercontent.com <<<"$(aws iam list-open-id-connect-providers \
      --query 'OpenIDConnectProviderList[].Arn' --output text)"; then

@@ -3,7 +3,7 @@
 # One-time setup (see docs/runbook.md):
 #   - Repository variable AWS_DEPLOY_ROLE_ARN: output of infra/bootstrap (GitHub OIDC role)
 #   - Environment "production" with yourself as required reviewer (Settings → Environments)
-#   - Optional variable AWS_REGION (default us-east-1)
+#   - Optional variable AWS_REGION (default us-east-2)
 name: Deploy
 
 on:
@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-2' }}
   APP_TEMPLATE: infra/app/template.yaml
 
 jobs:

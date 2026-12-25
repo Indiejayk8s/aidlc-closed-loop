@@ -6,6 +6,7 @@
 > with a link to the full ADR (AI-DLC writes ADRs under `aidlc/spaces/default/intents/`).
 > Format: `- D-NNN (YYYY-MM-DD): decision. Why. [ADR link]`
 
+- D-009 (2026-12-24): Deploy region is us-east-2; replaces the region in D-001. The AWS account's service control policy denies CloudFormation in us-east-1. Bedrock model availability there is not yet checked.
 - D-008 (2026-12-24): Build once, deploy everywhere. Staging builds, signs (SLSA provenance) and keeps an SBOM; production deploys that artifact only after `gh attestation verify`. Proves production runs exactly what staging tested.
 - D-007 (2026-12-24): Use the free GitHub security features for public repos (code scanning, secret scanning with push protection, dependency review, Dependabot, private vulnerability reporting) plus zizmor and OpenSSF Scorecard; `scripts/setup-github.sh` applies the settings and branch protection.
 - D-006 (2026-12-24): Event Concierge sample spec settles the open questions: the concierge starts fresh each session (transcripts kept 7 days for audit only), only signed-in members may use it, and the model is a Claude Haiku-class model set by configuration. See `specs/event-concierge/PRD.md`.
