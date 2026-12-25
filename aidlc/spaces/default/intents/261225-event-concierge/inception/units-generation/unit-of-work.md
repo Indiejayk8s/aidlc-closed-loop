@@ -45,7 +45,7 @@ Each unit carries its own screens, API and infrastructure changes. Code lives in
 
 ## U3: Concierge booking
 
-- Proposals, the confirmation card, booking and cancelling after confirmation on S5, refusals about other members, transcripts kept 7 days, `manage_rsvp` misuse tests.
+- Proposals, the confirmation card, booking and cancelling after confirmation on S5, refusals about other members, a check that history (written from U1) expires after 7 days, `manage_rsvp` misuse tests.
 - Emits the refusal metric; adds the refusal-spike and Bedrock-throttle alarms.
 - Playwright and axe tests for J-1 (including the 60 second timing) and J-4.
 - **Components**: Concierge, WebApp.
@@ -54,5 +54,6 @@ Each unit carries its own screens, API and infrastructure changes. Code lives in
 
 - The WAF blocked-spike alarm: defined in us-east-1, where the numbers are published, with its events forwarded to the closed loop in us-east-2. If the account refuses, work stops and the person decides.
 - A check that each app alarm, when fired, opens one issue.
+- Extends `ops/feedback/handler.py`, with a test, so the refusal alarm is filed as a security issue.
 - **Components**: FindingsRouter (already built; not rebuilt).
 - Needs the closed-loop stack deployed in us-east-2 by the operator.

@@ -6544,3 +6544,647 @@
 **Stage**: units-generation
 
 ---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:31:50Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md
+**Context**: inception > contract-design > contract-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-25T02:31:51Z
+**Event**: DECISION_RECORDED
+**Stage**: contract-design
+**Decision**: Q1 confirmation card lifetime; Q2 who keeps chat history; Q3 behaviour on failed request
+**Options**: A,B,C,X
+**Question Id**: 9d8d20cd
+**Question Type**: stage-question
+**Question Chat**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question Shows**: sha256:e0c35019fd15ad234ec226f45b861ee06bf8c71d38cc3201bc24bb55df4b6588
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:32:16Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: picker
+**Picked**: ["5 minutes (Recommended)","Server (Recommended)","Retry button (Recommended)"]
+**Message Id**: 2b692b3c
+**Open Questions**: cb0b64ff, 9d8d20cd
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md","entries":{"Q1":"9dc2000ab91faaa0","Q2":"12058d4762f51e1c","Q3":"60d8067ea2431b57"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:32:16Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: When the concierge shows a card asking you to confirm a booking or cancellation, how long should it stay usable?
+**Reply**: 5 minutes (Recommended)
+**Options**: ["5 minutes (Recommended)","Until next message","1 hour"]
+**Recommended**: ["5 minutes"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:32:16Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: Who keeps the concierge chat history during one visit?
+**Reply**: Server (Recommended)
+**Options**: ["Server (Recommended)","Browser","No history"]
+**Recommended**: ["Server"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:32:16Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: What should the screens do when a request fails or times out?
+**Reply**: Retry button (Recommended)
+**Options**: ["Retry button (Recommended)","Auto-retry reads"]
+**Recommended**: ["Retry button"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-25T02:32:18Z
+**Event**: QUESTION_ANSWERED
+**Stage**: contract-design
+**Details**: Q1: A (5 minutes); Q2: A (server keeps history); Q3: A (retry button, no automatic retry)
+**Person Reply**: 5 minutes (Recommended)\nServer (Recommended)\nRetry button (Recommended)
+**Message Id**: 2b692b3c
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-25T02:32:21Z
+**Event**: DECISION_RECORDED
+**Stage**: contract-design
+**Decision**: Does this all look correct before I generate the artifact?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md
+**Question Id**: 55ba2ac7
+**Question Type**: summary-confirmation
+**Question Chat**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question Shows**: sha256:d2eadea069fd1ff13b147405487759923dac93d322914973cf504ccd4199cdb5
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:32:53Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: picker
+**Picked**: ["Looks correct"]
+**Message Id**: fd472726
+**Open Questions**: cb0b64ff, 9d8d20cd, 55ba2ac7
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md","entries":{"Q1":"9dc2000ab91faaa0","Q2":"12058d4762f51e1c","Q3":"60d8067ea2431b57","Consolidated Summary Confirmation":"8462b68acde80978"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:32:54Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: Before I write the contracts: the confirmation card lasts 5 minutes, the server keeps chat history for a visit, and failed requests show a Retry button with nothing retried automatically. Does this all look correct?
+**Reply**: Looks correct
+**Options**: ["Looks correct","Request changes"]
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-25T02:33:06Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log answer --stage contract-design --checkpoint summary-confirmation --questions-file aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md --details Looks correct
+**Error**: Summary confirmation section in aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md must contain exactly one `[Answer]:` line with Looks correct before this command runs.
+
+---
+
+## Summary Confirmation Recorded
+**Timestamp**: 2026-12-25T02:33:11Z
+**Event**: SUMMARY_CONFIRMATION_RECORDED
+**Stage**: contract-design
+**Details**: Looks correct
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md
+**Questions SHA-256**: a023bf84bd6674b861f4bfbf61e96b2097b76d5a17eee14287e9bf45d6372965
+**Hash Scope**: confirmed-content-v2
+**Message Id**: fd472726
+**Person Reply**: Looks correct
+**Summary Authorization Id**: f6402d5d9b9a63d6f6c0af390b20af75513865cf4026524a416badf8b3b7104e
+**Git Name**: Jayant Kumawat
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:33:34Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+**Summary Authorization Id**: f6402d5d9b9a63d6f6c0af390b20af75513865cf4026524a416badf8b3b7104e
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:33:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9f409a9e
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:33:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9f409a9e
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Duration ms**: 64
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:33:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: aade7bb0
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:33:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: aade7bb0
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Duration ms**: 60
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-25T02:33:35Z
+**Event**: REVIEW_REQUESTED
+**Stage**: contract-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:a4a0bae5192919412228239d6ee2dd7ceab715b06ad20785620a4962bedddf35
+**Request Id**: review:04fbbbf0215eae4f7ec5604941e8d8fe
+**Review File**: .aidlc-engine/reviews/contract-design/stage/e60a916cd2a3971e/1.04fbbbf0215eae4f7ec5604941e8d8fe.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-25T02:33:41Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:34:41Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/.aidlc-engine/reviews/contract-design/stage/e60a916cd2a3971e/1.04fbbbf0215eae4f7ec5604941e8d8fe.review.md
+**Context**: .aidlc-engine > reviews > contract-design > stage > e60a916cd2a3971e > 1.04fbbbf0215eae4f7ec5604941e8d8fe.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-25T02:34:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a22fe5332ab98f0d1
+**Message**: **Reviewer:** aidlc-architecture-reviewer-agent\n\n**Verdict: NOT-READY** (advisory): 1 Critical, 3 Major, 7 Minor. Verdict not dictated by the brief.\n\n- **Critical:** a declined confirmation card stays
+**Review File Digest**: .aidlc-engine/reviews/contract-design/stage/e60a916cd2a3971e/1.04fbbbf0215eae4f7ec5604941e8d8fe.review.md=939f6157b9709a0b4c69477b33f060d66727d4a7bbdeee924e4963b441a82f7a
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-25T02:34:46Z
+**Event**: HOST_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-25T02:34:48Z
+**Event**: REVIEW_COMPLETED
+**Stage**: contract-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Iteration**: 1
+**Verdict**: NOT-READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:a4a0bae5192919412228239d6ee2dd7ceab715b06ad20785620a4962bedddf35
+**Artifact Fingerprint**: sha256:a4a0bae5192919412228239d6ee2dd7ceab715b06ad20785620a4962bedddf35
+**Request Id**: review:04fbbbf0215eae4f7ec5604941e8d8fe
+**Review Record**: .aidlc-engine/reviews/contract-design/stage/e60a916cd2a3971e/1.json
+**Review Record Digest**: sha256:84cce66536c622ec60f141878f5e274ea08f5bc48bb679959629760c0a7c73a6
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:34:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9f90081d
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:34:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9f90081d
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Duration ms**: 61
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:34:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: a553a8af
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:34:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: a553a8af
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Duration ms**: 60
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-25T02:34:49Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: contract-design
+**Next Stage**: delivery-planning
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md=passed; upstream-coverage@aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md=passed
+**Open Decisions**: 0
+**Question Id**: fc2e2713
+**Question Type**: gate
+**Question Chat**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question Shows**: sha256:4fc6cb6666c4e4d6bcfd1d60c62ec8af6ad4ed5590a69f1edf0f3ec5f817c32f
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:35:08Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: picker
+**Picked**: ["Request Changes"]
+**Message Id**: 274024a4
+**Open Questions**: cb0b64ff, 9d8d20cd, fc2e2713
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md","entries":{"Q1":"9dc2000ab91faaa0","Q2":"12058d4762f51e1c","Q3":"60d8067ea2431b57","Consolidated Summary Confirmation":"8462b68acde80978"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:35:09Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: Contracts (stage 11 of 19) are ready. R-01 is critical: a declined card stays live, so a later "yes" could book or cancel what you refused. How would you like to proceed?
+**Reply**: Request Changes
+**Options**: ["Request Changes","Approve"]
+
+---
+
+## Gate Rejected
+**Timestamp**: 2026-12-25T02:35:11Z
+**Event**: GATE_REJECTED
+**Stage**: contract-design
+**Feedback**: Request Changes
+**Message Id**: 274024a4
+**Git Name**: Jayant Kumawat
+
+---
+
+## Stage Revising
+**Timestamp**: 2026-12-25T02:35:11Z
+**Event**: STAGE_REVISING
+**Stage**: contract-design
+**Revision count**: 2
+**Feedback**: Request Changes
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:35:49Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: picker
+**Picked**: ["Fix all 11 (Recommended)"]
+**Message Id**: 7cc5ec2e
+**Open Questions**: cb0b64ff, 9d8d20cd
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md","entries":{"Q1":"9dc2000ab91faaa0","Q2":"12058d4762f51e1c","Q3":"60d8067ea2431b57","Consolidated Summary Confirmation":"8462b68acde80978"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:35:50Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: What should change in the contracts? The review found 1 critical, 3 major and 7 minor points, including a declined card that stays usable.
+**Reply**: Fix all 11 (Recommended)
+**Options**: ["Fix all 11 (Recommended)","Critical and major","Decline only"]
+**Recommended**: ["Fix all 11"]
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:36:29Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+**Summary Authorization Id**: f6402d5d9b9a63d6f6c0af390b20af75513865cf4026524a416badf8b3b7104e
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-25T02:36:30Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/units-generation/unit-of-work.md
+**Context**: inception > units-generation > unit-of-work.md
+**Summary Authorization Id**: 62b2bdc4651b444bf8e11a3f4a5ddc6c6495996387215c21012b22e946cdf4f0
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-25T02:36:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/units-generation/unit-of-work.md
+**Context**: inception > units-generation > unit-of-work.md
+**Summary Authorization Id**: 62b2bdc4651b444bf8e11a3f4a5ddc6c6495996387215c21012b22e946cdf4f0
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:36:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4c61da94
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:36:36Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4c61da94
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Duration ms**: 60
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:36:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: d33f04f3
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:36:36Z
+**Event**: SENSOR_PASSED
+**Fire id**: d33f04f3
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Duration ms**: 60
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-25T02:36:36Z
+**Event**: REVIEW_REQUESTED
+**Stage**: contract-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:5644b6fd1931784a48ba68f7dfe78e32c829e7aa14d8d598354c5dcd8a182927
+**Request Id**: review:1fe83391ce173c8539fd4b69cb070962
+**Review File**: .aidlc-engine/reviews/contract-design/stage/661704ce4aa2084c/1.1fe83391ce173c8539fd4b69cb070962.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-25T02:36:42Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:37:35Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/.aidlc-engine/reviews/contract-design/stage/661704ce4aa2084c/1.1fe83391ce173c8539fd4b69cb070962.review.md
+**Context**: .aidlc-engine > reviews > contract-design > stage > 661704ce4aa2084c > 1.1fe83391ce173c8539fd4b69cb070962.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-25T02:37:38Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: ad7e2233d3c9b239b
+**Message**: **Reviewer:** aidlc-architecture-reviewer-agent\n\n**Verdict: READY** (advisory). All 11 earlier findings (R-01 to R-11) are fixed. There are 0 Critical, 0 Major and 3 Minor new findings:\n\n1. **Decline 
+**Review File Digest**: .aidlc-engine/reviews/contract-design/stage/661704ce4aa2084c/1.1fe83391ce173c8539fd4b69cb070962.review.md=63a2308766b0e7b03a2d7d8fc3056699dd013a1d0fd5c505e94044bd6a8a715d
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-25T02:37:39Z
+**Event**: HOST_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-25T02:37:41Z
+**Event**: REVIEW_COMPLETED
+**Stage**: contract-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:5644b6fd1931784a48ba68f7dfe78e32c829e7aa14d8d598354c5dcd8a182927
+**Artifact Fingerprint**: sha256:5644b6fd1931784a48ba68f7dfe78e32c829e7aa14d8d598354c5dcd8a182927
+**Request Id**: review:1fe83391ce173c8539fd4b69cb070962
+**Review Record**: .aidlc-engine/reviews/contract-design/stage/661704ce4aa2084c/1.json
+**Review Record Digest**: sha256:df7a7b95a4ccfc19f0f1a7b043d274c2dc63fdf8a15731c99be8d6f932feae33
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:37:42Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5669ecd6
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:37:42Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5669ecd6
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Duration ms**: 62
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:37:42Z
+**Event**: SENSOR_FIRED
+**Fire id**: a1bfee76
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:37:42Z
+**Event**: SENSOR_PASSED
+**Fire id**: a1bfee76
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md
+**Duration ms**: 59
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-25T02:37:42Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: contract-design
+**Details**: Re-entering gate after revision
+**Next Stage**: delivery-planning
+**Brief Digest**: sha256:8226d4ad8d67231b002d9418541757a03b7878e77df7bbb9d1fb387a53a0921c
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md=passed; upstream-coverage@aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md=passed
+**Open Decisions**: 0
+**Question Id**: 9d4ef641
+**Question Type**: gate
+**Question Chat**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question Shows**: sha256:3449276d43cc6dd2310067db0ff3d33b93e13b65651fd29c3c4512376d3c7465
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:38:07Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 29c406a1
+**Open Questions**: cb0b64ff, 9d8d20cd, 9d4ef641
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-design-questions.md","entries":{"Q1":"9dc2000ab91faaa0","Q2":"12058d4762f51e1c","Q3":"60d8067ea2431b57","Consolidated Summary Confirmation":"8462b68acde80978"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:38:07Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: Revised contracts are ready: all 11 fixed, 3 minor points left (card result after decline or retry, and one missing line in the first unit). How would you like to proceed?
+**Reply**: Approve
+**Options**: ["Approve","Approve and fix the 3","Request Changes"]
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-25T02:38:09Z
+**Event**: GATE_APPROVED
+**Stage**: contract-design
+**User Input**: Approve
+**Person Reply**: Fix all 11 (Recommended)\nApprove
+**Message Id**: 29c406a1
+**Message Ids**: 7cc5ec2e,29c406a1
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md","id":"R-12","fingerprint":"sha256:2699c6034eba1397ee95a60a061ed8fc1b6d0d8cb099aff40200c34f32ea15a1","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/661704ce4aa2084c/1.json","digest":"sha256:df7a7b95a4ccfc19f0f1a7b043d274c2dc63fdf8a15731c99be8d6f932feae33"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md","id":"R-13","fingerprint":"sha256:5a1851fee62ec324fde25838dcbf62bb3e642dc570d3838e226531bc10eb9900","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/661704ce4aa2084c/1.json","digest":"sha256:df7a7b95a4ccfc19f0f1a7b043d274c2dc63fdf8a15731c99be8d6f932feae33"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/contract-design/contract-summary.md","id":"R-14","fingerprint":"sha256:b3d984e157731e031fe56303304b206bac85d1250d4cb8e90d1fd473fe603e70","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/661704ce4aa2084c/1.json","digest":"sha256:df7a7b95a4ccfc19f0f1a7b043d274c2dc63fdf8a15731c99be8d6f932feae33"}}]}
+**Brief Digest**: sha256:b9b0a5b0a88080b6c53a59fc3aeef82758c1c1086651d03cb13b09ba616f10ad
+**Git Name**: Jayant Kumawat
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-25T02:38:09Z
+**Event**: STAGE_COMPLETED
+**Stage**: contract-design
+**Validation Basis**: {"graphContract":"sha256:ad5599bf4da38de3dec2bfb4bf705de33d27113e18b6a160549a97c4b694fea3","inputs":[{"artifact":"components","contentHash":"sha256:3a29285fc056752565b9b22f9448f9da4aeb9a828efeb46814ce03eaafa7197d","instanceCount":1,"presentCount":1,"producer":"domain-design","required":false,"structureHash":"sha256:1c9d26e6bd37659fddc4d0ecc3b00cbbbcd03f12f6783f23cf1c7f58a5eeaae6"},{"artifact":"requirements","contentHash":"sha256:7092bb7fc0fa4e25028052149c68bd658c0014b23fc44302468eda0ce71faa73","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":false,"structureHash":"sha256:67f1b37d981422c21c345f43c0b501ac5d53aacf98683bf29945e045e24ea930"},{"artifact":"unit-of-work-dependency","contentHash":"sha256:5fae9d0f5615983dfcea75105126b8ed7901dd6eac8237195776fc405e3a21bd","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:7921c4cf5e4f4a4412f0a050b5ad18009799f49d656495e64cfa45e6fd32a36d"},{"artifact":"unit-of-work","contentHash":"sha256:6a2f7396580140b1b0fdcbb5fc4c91d0723102698b45f3148f7abd4efee99818","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:eaac61df72cd74b2fe3b725e41621a51f8f9a81ef43c579eca402687096f4fb2"}],"outputs":[{"artifact":"contract-summary","contentHash":"sha256:1dcfd56807130eccb4d8f281ba722261252cc9b0ca9d17a2995fc371c0cbc58e","instanceCount":1,"presentCount":1,"producer":"contract-design","required":true,"structureHash":"sha256:6d1480e9eaae8e67588074126b1a120bfa4b0f834a5e125ec17ad4544e657925"}],"projectType":"greenfield","schema":3}
+**Details**: Stage Contract Design approved by gate
+**Tokens In**: 62
+**Tokens Out**: 48288
+**Cache Read**: 5803355
+**Cache Write**: 445788
+**Cost USD**: null
+**By Model**: claude-sonnet-5-6=null
+**Tokens By Model**: claude-sonnet-5-6=62/48.3k/5.8M/445.8k
+**Tokens By Agent**: main=44/29.7k/4.9M/199.3k; aidlc-architecture-reviewer-agent=18/18.6k/919.5k/246.5k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-25T02:38:09Z
+**Event**: STAGE_STARTED
+**Stage**: delivery-planning
+**Agent**: aidlc-delivery-agent
+**Answer Mode**: guide (reused from intent-capture)
+
+---
+
+## Memory Empty
+**Timestamp**: 2026-12-25T02:38:09Z
+**Event**: MEMORY_EMPTY
+**Stage**: contract-design
+
+---

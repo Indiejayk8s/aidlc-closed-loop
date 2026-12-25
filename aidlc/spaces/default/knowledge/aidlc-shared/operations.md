@@ -17,6 +17,9 @@ Supporting stacks (deployed from the operator's machine): `aidlc-closed-loop-boo
 - Concierge refusal rate on normal questions: under 5%
 
 ## Alarms (names must start with `aidlc-closed-loop-`)
+The app's alarms carry a stage suffix (`-staging` or `-production`), because both stages share
+one account and region. The loop-test alarm has none.
+
 | Alarm | Signal | Route |
 |---|---|---|
 | `aidlc-closed-loop-api-5xx` | API 5xx rate above 2% for 5 min | bugfix |
