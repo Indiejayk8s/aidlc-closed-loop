@@ -6,6 +6,7 @@
 > with a link to the full ADR (AI-DLC writes ADRs under `aidlc/spaces/default/intents/`).
 > Format: `- D-NNN (YYYY-MM-DD): decision. Why. [ADR link]`
 
+- D-011 (2026-12-24): The operator adds organizers to the Cognito group in AWS (no screen); no event cancellation or deletion in the MVP; event dates use one group time zone set by configuration; new members verify their email before signing in. [requirements](../aidlc/spaces/default/intents/261225-event-concierge/inception/requirements-analysis/requirements.md)
 - D-010 (2026-12-24): A bad production release is undone by the operator redeploying the last good build by hand (no automatic rollback; steps not yet written). Gate PRs use merge commits so stacked gates work; unit work is squash-merged. [team.md](../aidlc/spaces/default/memory/team.md)
 - D-009 (2026-12-24): Deploy region is us-east-2; replaces the region in D-001. The AWS account's service control policy denies CloudFormation in us-east-1. Bedrock model availability there is not yet checked.
 - D-008 (2026-12-24): Build once, deploy everywhere. Staging builds, signs (SLSA provenance) and keeps an SBOM; production deploys that artifact only after `gh attestation verify`. Proves production runs exactly what staging tested.
