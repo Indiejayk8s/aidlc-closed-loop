@@ -4382,3 +4382,576 @@
 **Stage**: user-stories
 
 ---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:12:43Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md
+**Context**: inception > refined-mockups > refined-mockups-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-25T02:12:44Z
+**Event**: DECISION_RECORDED
+**Stage**: refined-mockups
+**Decision**: Q1, Q2
+**Options**: A,B,C
+**Question Id**: f99eeb67
+**Question Type**: stage-question
+**Question Chat**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question Shows**: sha256:971671dcdfec467bc463c22702aeec5691d9866a57bcfacad9356ee376b8ab2c
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:13:18Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: picker
+**Picked**: ["Plain CSS (Recommended)","Phone and wider (Recommended)"]
+**Message Id**: 51c0154a
+**Open Questions**: cb0b64ff, f99eeb67
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md","entries":{"Q1":"b2f4318bd0cbef98","Q2":"a1bdb0c6f421a008"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:13:18Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: Stage 8 (Refined Mockups), question 1 of 2: The project names no component library. How should the screens be styled?
+**Reply**: Plain CSS (Recommended)
+**Options**: ["Plain CSS (Recommended)","Tailwind CSS","Component library"]
+**Recommended**: ["Plain CSS"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:13:18Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: Question 2 of 2: Which screen layouts do we design for?
+**Reply**: Phone and wider (Recommended)
+**Options**: ["Phone and wider (Recommended)","Three layouts"]
+**Recommended**: ["Phone and wider"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-25T02:13:20Z
+**Event**: QUESTION_ANSWERED
+**Stage**: refined-mockups
+**Details**: Q1: A. Plain CSS with own small components; Q2: A. Two layouts split at 768px
+**Person Reply**: Plain CSS (Recommended)\nPhone and wider (Recommended)
+**Message Id**: 51c0154a
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-25T02:13:23Z
+**Event**: DECISION_RECORDED
+**Stage**: refined-mockups
+**Decision**: Does this all look correct before I generate the artifact?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md
+**Question Id**: c4388d8a
+**Question Type**: summary-confirmation
+**Question Chat**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question Shows**: sha256:add12313f519d8f816e5f172792735cc79e22ca5f7b3d3a57286be4345787701
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:13:27Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: picker
+**Picked**: ["Looks correct"]
+**Message Id**: 1103084c
+**Open Questions**: cb0b64ff, f99eeb67, c4388d8a
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md","entries":{"Q1":"b2f4318bd0cbef98","Q2":"a1bdb0c6f421a008","Consolidated Summary Confirmation":"afae546668e25e5a"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:13:27Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: Design summary: plain CSS with a few small components of our own; two layouts, phone and wider, split at 768px. Does this all look correct before I write the mockups?
+**Reply**: Looks correct
+**Options**: ["Looks correct","Request changes"]
+
+---
+
+## Summary Confirmation Recorded
+**Timestamp**: 2026-12-25T02:13:55Z
+**Event**: SUMMARY_CONFIRMATION_RECORDED
+**Stage**: refined-mockups
+**Details**: Looks correct
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md
+**Questions SHA-256**: 788606fc20ee6d76e60d6e1c2a37cf5e83d9706115a654d39c34f094b68290f9
+**Hash Scope**: confirmed-content-v2
+**Message Id**: 1103084c
+**Person Reply**: Looks correct
+**Summary Authorization Id**: 2c6d7d2667eeff9907c557f67df4d81bb7255b18ffa09a53d2a4b697b60e7f82
+**Git Name**: Jayant Kumawat
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:13:55Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+**Context**: inception > refined-mockups > mockups.md
+**Summary Authorization Id**: 2c6d7d2667eeff9907c557f67df4d81bb7255b18ffa09a53d2a4b697b60e7f82
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:13:55Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/interaction-spec.md
+**Context**: inception > refined-mockups > interaction-spec.md
+**Summary Authorization Id**: 2c6d7d2667eeff9907c557f67df4d81bb7255b18ffa09a53d2a4b697b60e7f82
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/design-system-mapping.md
+**Context**: inception > refined-mockups > design-system-mapping.md
+**Summary Authorization Id**: 2c6d7d2667eeff9907c557f67df4d81bb7255b18ffa09a53d2a4b697b60e7f82
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/accessibility-checklist.md
+**Context**: inception > refined-mockups > accessibility-checklist.md
+**Summary Authorization Id**: 2c6d7d2667eeff9907c557f67df4d81bb7255b18ffa09a53d2a4b697b60e7f82
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: SENSOR_FIRED
+**Fire id**: 79d4b8e3
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: SENSOR_PASSED
+**Fire id**: 79d4b8e3
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+**Duration ms**: 63
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: SENSOR_FIRED
+**Fire id**: 953a7b07
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/interaction-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: SENSOR_PASSED
+**Fire id**: 953a7b07
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/interaction-spec.md
+**Duration ms**: 62
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6a159343
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/design-system-mapping.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6a159343
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/design-system-mapping.md
+**Duration ms**: 62
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:13:56Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9ea4d30f
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/accessibility-checklist.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:13:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9ea4d30f
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/accessibility-checklist.md
+**Duration ms**: 61
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:13:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: 08bbc9c2
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:13:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 08bbc9c2
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md
+**Duration ms**: 61
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:13:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4a410fd9
+**Sensor ID**: upstream-coverage
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:13:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4a410fd9
+**Sensor ID**: upstream-coverage
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+**Duration ms**: 61
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-25T02:13:57Z
+**Event**: REVIEW_REQUESTED
+**Stage**: refined-mockups
+**Reviewer**: aidlc-product-lead-agent
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:14ce23224a1f73d47e76cba180b578e6ec787cd8a439cd4e3239e9bc9b9cd08d
+**Request Id**: review:d2a35dd9c76b519f00a6a14c3e55bda1
+**Review File**: .aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.d2a35dd9c76b519f00a6a14c3e55bda1.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-25T02:14:03Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-product-lead-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-25T02:15:01Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261225-event-concierge/.aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.d2a35dd9c76b519f00a6a14c3e55bda1.review.md
+**Context**: .aidlc-engine > reviews > refined-mockups > stage > b773b78dcb3e766e > 1.d2a35dd9c76b519f00a6a14c3e55bda1.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-25T02:15:05Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-product-lead-agent
+**Agent ID**: a4bd2a237e7d160f0
+**Message**: **Reviewer:** aidlc-product-lead-agent\n\n**Verdict:** NOT-READY (advisory, iteration 1, Verdict Dictated: no). There are 4 Major and 4 Minor findings, and no prior findings.\n\nThe screens, layouts and s
+**Review File Digest**: .aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.d2a35dd9c76b519f00a6a14c3e55bda1.review.md=5defc8680c1562c51b7180c06053ff8e9bff166d5d460cc9b19dcd5260f92aeb
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-25T02:15:06Z
+**Event**: HOST_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-25T02:15:09Z
+**Event**: REVIEW_COMPLETED
+**Stage**: refined-mockups
+**Reviewer**: aidlc-product-lead-agent
+**Iteration**: 1
+**Verdict**: NOT-READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:14ce23224a1f73d47e76cba180b578e6ec787cd8a439cd4e3239e9bc9b9cd08d
+**Artifact Fingerprint**: sha256:14ce23224a1f73d47e76cba180b578e6ec787cd8a439cd4e3239e9bc9b9cd08d
+**Request Id**: review:d2a35dd9c76b519f00a6a14c3e55bda1
+**Review Record**: .aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json
+**Review Record Digest**: sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: 405fe5b5
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: 405fe5b5
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+**Duration ms**: 61
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: ff40668c
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/interaction-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: ff40668c
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/interaction-spec.md
+**Duration ms**: 60
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: cd0b64a5
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/design-system-mapping.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: cd0b64a5
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/design-system-mapping.md
+**Duration ms**: 62
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: 80213219
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/accessibility-checklist.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: 80213219
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/accessibility-checklist.md
+**Duration ms**: 61
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: cbffa43d
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:15:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: cbffa43d
+**Sensor ID**: required-sections
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md
+**Duration ms**: 61
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-25T02:15:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: 252ffbd5
+**Sensor ID**: upstream-coverage
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-25T02:15:11Z
+**Event**: SENSOR_PASSED
+**Fire id**: 252ffbd5
+**Sensor ID**: upstream-coverage
+**Stage slug**: refined-mockups
+**Output path**: aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md
+**Duration ms**: 61
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-25T02:15:11Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: refined-mockups
+**Next Stage**: domain-design
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md=passed; required-sections@aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/interaction-spec.md=passed; required-sections@aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/design-system-mapping.md=passed; required-sections@aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/accessibility-checklist.md=passed; required-sections@aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md=passed; upstream-coverage@aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md=passed
+**Open Decisions**: 0
+**Question Id**: 0ded2111
+**Question Type**: gate
+**Question Chat**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question Shows**: sha256:e9f0db56e9f804ff998b7f49b11d2d86bf33cc09e6b64a7c200b680b899f8194
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:15:38Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 83ee5f8d
+**Open Questions**: cb0b64ff, f99eeb67, 0ded2111
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md","entries":{"Q1":"b2f4318bd0cbef98","Q2":"a1bdb0c6f421a008","Consolidated Summary Confirmation":"afae546668e25e5a"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-25T02:15:39Z
+**Event**: QUESTION_REPLIED
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Question**: Refined Mockups (stage 8 of 19) is ready, with 4 major and 4 minor findings, mostly missing screen states. How would you like to proceed?
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-25T02:15:41Z
+**Event**: GATE_APPROVED
+**Stage**: refined-mockups
+**User Input**: Approve
+**Person Reply**: Approve
+**Message Id**: 83ee5f8d
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md","id":"R-01","fingerprint":"sha256:3125861c85cfebb69b7f15f3bb153136f54f8925c2ee4be7862d2b3c332e5d61","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json","digest":"sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md","id":"R-02","fingerprint":"sha256:7ee8a666910afbd122e14d4f041bedae20e979f7b767cdd83c8aa9e24c886eda","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json","digest":"sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md","id":"R-03","fingerprint":"sha256:de4adcaa1c175f8189cefa69bbba0ab386f623fce2076d1ddc8bac98d328861a","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json","digest":"sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md","id":"R-04","fingerprint":"sha256:f13a4eb03ae420fad188bd77b96e12be4a669bb7e58973b14ec7ec08e9c00fe7","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json","digest":"sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md","id":"R-05","fingerprint":"sha256:774119f1312b93652e712df14c917c5c8a68de48f82f10a58ae343945ed22cfa","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json","digest":"sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md","id":"R-06","fingerprint":"sha256:8f2fbb3ac68f5226e54048c65c945367fdab85d34ccb01748e23bf2725feac46","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json","digest":"sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md","id":"R-07","fingerprint":"sha256:8eec8af5cf7775d55e02a3dce04d96cdd69aa953b8e65de61ef60bbb547fb337","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json","digest":"sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91"}},{"artifact":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/mockups.md","id":"R-08","fingerprint":"sha256:79e4ac60e5dd08934493548ed47fd4a447160470d91ce0fa038e23243814988f","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/refined-mockups/stage/b773b78dcb3e766e/1.json","digest":"sha256:b1117aaa120c8e123f8f6c1233abd23cbdfd8e379dfeea5fa465471d12969e91"}}]}
+**Brief Digest**: sha256:dc8878612b0478887821ea6af298f4778ebeaa4c5aa75d1678137d5e8333d3fe
+**Git Name**: Jayant Kumawat
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-25T02:15:41Z
+**Event**: STAGE_COMPLETED
+**Stage**: refined-mockups
+**Validation Basis**: {"graphContract":"sha256:1a7e70cdfb1d73053413bd56f097d9ff0d54335f76ef8bdcffe4dca6c7d2b904","inputs":[{"artifact":"requirements","contentHash":"sha256:7092bb7fc0fa4e25028052149c68bd658c0014b23fc44302468eda0ce71faa73","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":true,"structureHash":"sha256:67f1b37d981422c21c345f43c0b501ac5d53aacf98683bf29945e045e24ea930"},{"artifact":"stories","contentHash":"sha256:bbf81fc21e84de18d16be7fc67a84b42b016aa8f85d175e5acf74d29ac6b81f0","instanceCount":1,"presentCount":1,"producer":"user-stories","required":false,"structureHash":"sha256:ba8f62f0b74fc360eb2d92a44e9e1e3a2502952bb378b293bd7ee876176d69ad"},{"artifact":"team-practices","contentHash":"sha256:5c736c0b441dd13528cd62beacb044b0a160348222229beb78baeef15eb0390f","instanceCount":1,"presentCount":1,"producer":"practices-discovery","required":false,"structureHash":"sha256:8aba02c389ca3034a6b8458b7b4c565805e1cbd39925702ae5bc66133f8a5b63"},{"artifact":"user-flow","contentHash":"sha256:e41b924719731d910705ab00738c5f0355c8628367c8ce28ec541185783c2abf","instanceCount":1,"presentCount":1,"producer":"rough-mockups","required":true,"structureHash":"sha256:521d8b2f6e0f7cb373a60ef1550cc9ddb728376196d60f7d606eb14f1108252f"},{"artifact":"wireframes","contentHash":"sha256:82c6e83bc075a3759d82de65829322198ccb9d6008e6c605ad731125fa3bad5e","instanceCount":1,"presentCount":1,"producer":"rough-mockups","required":true,"structureHash":"sha256:250d9fa9e1b35cd1bac9f3616adc621c3a1981b4135974fcd738eef92eb45bf4"}],"outputs":[{"artifact":"accessibility-checklist","contentHash":"sha256:255d37ce277294a29a8b96add46586997245db4a21e637ff2e2cc4f101618fc3","instanceCount":1,"presentCount":1,"producer":"refined-mockups","required":true,"structureHash":"sha256:59bf2833a1b28f9a5e1aabaa2a890065d7d49290adaab7c35eb9da28dd7573eb"},{"artifact":"design-system-mapping","contentHash":"sha256:2f68249fdb0171c456b5c2b88e17094b95858c9050ede8c75971c75b73cd0e7c","instanceCount":1,"presentCount":1,"producer":"refined-mockups","required":true,"structureHash":"sha256:35cac1ba3448b43a1f6095df50bd2fbb38c449c198de6bd4e485ac77ee1d2810"},{"artifact":"interaction-spec","contentHash":"sha256:8e4c2472efa6e5396a3ae3ee0a03f2ccb487b723cd27f6e210165b8f3f238b38","instanceCount":1,"presentCount":1,"producer":"refined-mockups","required":true,"structureHash":"sha256:bac65df5f1140afa7d8c8f3091cf9f5a8853c72abcef6174ab468a0e7ddcf1e1"},{"artifact":"mockups","contentHash":"sha256:3a327720d5ea5cbde486d7401b66ea6f5b88b475fd286bb1c6a0b7a7c2c5a6fc","instanceCount":1,"presentCount":1,"producer":"refined-mockups","required":true,"structureHash":"sha256:96272a7ff6bad5ba24b6cb560cad0c5373a3ca314e17203ec681de4429fbeb1d"},{"artifact":"refined-mockups-questions","contentHash":"sha256:7491b687cbf296561c46c12f0cceaa897bcf66faf1ff307323263326ecb03405","instanceCount":1,"presentCount":1,"producer":"refined-mockups","required":true,"structureHash":"sha256:7be57680b082741fc14d6514942a3b6c91d95d2f2241cef9711105a216485749"}],"projectType":"greenfield","schema":3}
+**Details**: Stage Refined Mockups approved by gate
+**Tokens In**: 36
+**Tokens Out**: 23280
+**Cache Read**: 3397296
+**Cache Write**: 162590
+**Cost USD**: null
+**By Model**: claude-sonnet-5-6=null
+**Tokens By Model**: claude-sonnet-5-6=36/23.3k/3.4M/162.6k
+**Tokens By Agent**: main=26/13.6k/2.9M/39k; aidlc-product-lead-agent=10/9.7k/515.1k/123.6k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-25T02:15:41Z
+**Event**: STAGE_STARTED
+**Stage**: domain-design
+**Agent**: aidlc-architect-agent
+**Answer Mode**: guide (reused from intent-capture)
+
+---
+
+## Memory Empty
+**Timestamp**: 2026-12-25T02:15:41Z
+**Event**: MEMORY_EMPTY
+**Stage**: refined-mockups
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-25T02:15:43Z
+**Event**: HUMAN_TURN
+**Session**: dd8128c7-658a-4414-aa10-7bb1218817dd
+**Origin**: person
+**Source**: typed
+**Message Id**: 26ce466a
+**Open Questions**: cb0b64ff
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261225-event-concierge/inception/refined-mockups/refined-mockups-questions.md","entries":{"Q1":"b2f4318bd0cbef98","Q2":"a1bdb0c6f421a008","Consolidated Summary Confirmation":"afae546668e25e5a"}}
+
+---
