@@ -99,7 +99,10 @@ CI authenticates to AWS through GitHub OIDC only.
 
 ### Runtime security (must be in `infra/app/template.yaml`)
 - AWS WAF web ACL with AWS managed rule groups (Common, KnownBadInputs, IP reputation)
-  and a rate-based rule, attached to the CloudFront distribution.
+  and a rate-based rule, attached to the CloudFront distribution. Exception (D-014): a
+  CloudFront web ACL can only exist in us-east-1, so it is created there directly through
+  the WAF service; the app template only references it, and its alarm is forwarded to
+  us-east-2. If the account refuses, stop and ask.
 - API Gateway default route throttling.
 - Least-privilege IAM role per function.
 - CloudWatch alarms named with the prefix `aidlc-closed-loop-` (the closed loop watches
