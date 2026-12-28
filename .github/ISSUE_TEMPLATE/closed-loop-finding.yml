@@ -1,0 +1,21 @@
+name: Closed-loop finding
+description: A production finding (alarm, firewall, threat detection). Normally opened automatically by the closed loop.
+labels: ["closed-loop"]
+body:
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source
+      options: [Cloud alarm, Firewall, Threat detection, User report, Other]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened
+      description: Alarm or finding details, time, affected resource.
+    validations: { required: true }
+  - type: dropdown
+    id: route
+    attributes:
+      label: Fix route
+      options: ["/aidlc security-patch", "/aidlc bugfix", "Needs triage"]

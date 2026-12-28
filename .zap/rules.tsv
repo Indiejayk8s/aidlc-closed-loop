@@ -1,0 +1,5 @@
+10021	WARN	(X-Content-Type-Options header missing)
+10038	WARN	(Content Security Policy header not set)
+10035	FAIL	(Strict-Transport-Security header not set)
+40012	FAIL	(Cross Site Scripting - reflected)
+40018	FAIL	(SQL injection)
